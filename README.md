@@ -40,3 +40,60 @@ This project balances academic requirements with real-world design patterns, mak
 8. enums/ → Fixed states (EnrollmentStatus, CourseStatus)
 
 9. docs/ → Documentation notes
+
+## Class Diagram
+```
+class Person {
+- int id
+- String firstName
+- String lastName
+- String email
++ String getDisplayName()
+}
+
+```
+```
+ class Student {
+     - String batch
+     - boolean active
+     + getDisplayName()
+ }
+ ```
+```
+class Course {
+     - int id
+     - String courseName
+     - String description
+     - int durationInWeeks
+     - boolean active
+}
+```
+```
+class Enrollment {
+  - int id
+  - int studentId
+  - int courseId
+  - LocalDate enrollmentDate
+  - EnrollmentStatus status
+}
+```
+```
+Person <|-- Student
+Student "1" --> "many" Enrollment
+Course "1" --> "many" Enrollment
+```
+```
+class StudentRepository
+class CourseRepository
+class EnrollmentRepository
+```
+```
+class StudentService
+class CourseService
+class EnrollmentService
+```
+```
+StudentService --> StudentRepository
+CourseService --> CourseRepository
+EnrollmentService --> EnrollmentRepository
+```
